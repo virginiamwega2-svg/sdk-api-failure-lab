@@ -1,0 +1,28 @@
+{
+  "name": "sdk-api-failure-lab",
+  "version": "1.0.0",
+  "description": "A Node.js API client demonstrating reliable HTTP error handling, network failure classification, and request timeouts.",
+  "main": "src/client.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "node src/mock-server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "sdk",
+    "api-client",
+    "error-handling",
+    "api-reliability",
+    "vitest"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
