@@ -30,7 +30,17 @@ async function request(url, { timeoutMs = 2000 } = {}) {
     }
 
     const contentType = response.headers.get('content-type') || ''
-    const rawBody = await response.text()
+    let rawBody
+
+    try {
+      rawBody = await response.text()
+    } catch (error) {
+      if (timedOut) {
+        throw new AgentTimeoutError(timeoutMs)
+      }
+
+      throw error
+    }
 
     let body
 
@@ -73,3 +83,4 @@ async function request(url, { timeoutMs = 2000 } = {}) {
 }
 
 module.exports = { request }
+

@@ -44,6 +44,20 @@ function createMockServer() {
         res.end('{"error": ')
         break
 
+      case '/slow-body': {
+        res.writeHead(200, {
+          'Content-Type': 'application/json',
+        })
+        res.write('{"success":')
+
+        const bodyTimer = setTimeout(() => {
+          res.end('true}')
+        }, 5000)
+
+        res.on('close', () => clearTimeout(bodyTimer))
+        break
+      }
+
       case '/timeout':
         setTimeout(() => {
           res.writeHead(200, {
