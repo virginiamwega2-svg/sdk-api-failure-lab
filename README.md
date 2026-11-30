@@ -18,7 +18,7 @@ This project demonstrates how to build a more predictable API client by identify
 - Handling empty HTTP error responses.
 - Preserving malformed JSON error bodies.
 - Distinguishing network failures from API failures.
-- Detecting request timeouts.
+- Detecting request timeouts, including timeouts while reading response bodies.
 - Using custom error classes for predictable error handling.
 
 ## Project Structure
@@ -35,6 +35,9 @@ sdk-api-failure-lab/
 │   ├── error-responses.test.js
 │   ├── success.test.js
 │   └── timeout.test.js
+├── .github/
+│   └── workflows/
+│       └── test.yml
 ├── .gitignore
 ├── package.json
 └── README.md
@@ -61,7 +64,7 @@ sdk-api-failure-lab/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/virginiamwega2-svg/sdk-api-failure-lab.git
 cd sdk-api-failure-lab
 ```
 
@@ -137,9 +140,10 @@ Current test coverage:
 | Empty error response | Passing |
 | Malformed JSON error response | Passing |
 | Unreachable server | Passing |
-| Request timeout | Passing |
+| Request timeout before response headers | Passing |
+| Request timeout while reading response body | Passing |
 
-**Current test result: 7 tests passing, 0 failing.**
+**Current test result: 8 tests passing, 0 failing.**
 
 ## Engineering Decisions
 
@@ -154,7 +158,7 @@ Current test coverage:
 
 This is an engineering demonstration, not a production-ready SDK.
 
-The current implementation focuses on response parsing, error classification, and basic timeout handling.
+The current implementation focuses on response parsing, error classification, and timeout handling both before response headers arrive and while reading the response body.
 
 It does not yet establish exhaustive timeout behavior, retry safety, rate-limit handling, or production reliability.
 
